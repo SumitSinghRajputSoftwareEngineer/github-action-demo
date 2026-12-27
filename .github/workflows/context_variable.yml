@@ -1,0 +1,22 @@
+
+name: Testing Context Variables
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+env:
+  CLOUD: google-cloud
+
+jobs:
+  greeting_job:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checking Context Variables
+        run: |
+          echo "Repository Name : ${{ github.repository }}"
+          echo "Workflow Name : ${{ github.workflow }}"
+          echo "Triggered By : ${{ github.triggering_actor }}"
